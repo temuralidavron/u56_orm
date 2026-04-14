@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>FULL CELL</h2>
+
+<style>
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        font-family: Arial, sans-serif;
+    }
+
+    th {
+        background-color: #4CAF50;
+        color: white;
+        padding: 12px;
+        text-align: left;
+    }
+
+    td {
+        padding: 10px;
+        border-bottom: 1px solid #ddd;
+    }
+
+    tr:hover {
+        background-color: #f5f5f5;
+    }
+
+    tr:nth-child(even) {
+        background-color: #fafafa;
+    }
+</style>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>NAME</th>
+            <th>DESCRIPTION</th>
+            <th>PRICE</th>
+            <th>QUANTITY</th>
+            <th>CATEGORY</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for n in products %}
+        <tr>
+            <td>{{ n.id }}</td>
+            <td>{{ n.name }}</td>
+            <td>{{ n.description }}</td>
+            <td>{{ n.price }}</td>
+            <td>{{ n.quantity }}</td>
+            <td>{{ n.category.name }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+
+<h3>Birinchi {{ bir }}</h3>
+<h3>OXIRI {{ uxiri }}</h3>
+
+<h4>Jami:{{ count }}</h4>
+
+{{ data }}
+{% for d in data %}
+{{ d.name }}
+{{ d.quantity }}
+{% endfor %}
+{% endblock %}
